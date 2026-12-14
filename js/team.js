@@ -45,7 +45,7 @@ function isInTeam(id) {
  * @param {number} id
  */
 function removeFromTeam(id) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « removeFromTeam ».
+  team = team.filter(pokemonId => pokemonId !== id);
 }
 
 /**
@@ -65,7 +65,34 @@ function removeFromTeam(id) {
  * @returns {{ok: boolean, message: string}}
  */
 function addToTeam(id) {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « addToTeam ».
+  // Retrouve le Pokémon pour utiliser son nom dans le message.
+  const pokemon = allPokemons.find(item => item.id === id);
+
+  if (!pokemon) {
+    return { ok: false, message: "Pokémon introuvable." };
+  }
+
+  if (isInTeam(id)) {
+    return {
+      ok: false,
+      message: `${pokemon.name} est déjà dans votre équipe.`,
+    };
+  }
+
+  if (team.length >= TEAM_MAX) {
+    return {
+      ok: false,
+      message: `Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.`,
+    };
+  }
+
+  // L'équipe change uniquement quand toutes les vérifications passent.
+  team.push(id);
+
+  return {
+    ok: true,
+    message: `${pokemon.name} rejoint votre équipe !`,
+  };
 }
 
 /**
