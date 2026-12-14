@@ -153,6 +153,7 @@ function getVisiblePokemons() {
 /** Fourni : affiche la liste selon les critères actuels. */
 function refreshList() {
   renderList(getVisiblePokemons());
+  renderTeam();
 }
 
 /**
