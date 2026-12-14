@@ -1,24 +1,24 @@
 <?php
-// Step 4: a first PHP page. The server builds the HTML, the browser only receives the result.
-// Levels: ★ easy, ★★ medium. Do the ★ TODOs first, then the ★★ ones.
+// Étape 4 : une première page PHP. Le serveur fabrique le HTML, le navigateur ne reçoit que le résultat.
+// Niveaux : ★ facile, ★★ moyen. Fais d'abord les TODO ★, dans l'ordre de la page de l'étape 4, puis les ★★.
 
 $pageTitle = 'Catalogue';
 
-// Written by hand for now: in step 5, the Pokémon will come from the database.
+// Écrits à la main pour l'instant : à l'étape 5, les Pokémon viendront de la base de données.
 $pokemons = [
     ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
     ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
     ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
-// TODO ★ Step 5: replace this hand-written array with the Pokémon of the database.
-//        Instructions: step 5 page, section « Le catalogue depuis la base ».
+// TODO ★ Étape 5 : remplace ce tableau écrit à la main par les Pokémon de la base.
+//        Pourquoi, découpage et indices : page de l'étape 5, section « Le catalogue depuis la base ».
 
-// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 4 page, section « L'en-tête ».
+// TODO ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « L'en-tête ».
 ?>
-<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 4 page, section « Le nombre de Pokémon ». --> Pokémon</p>
+<p class="status"><!-- TODO ★ À toi de jouer : le nombre de Pokémon de $pokemons. Pourquoi, découpage et indices : page de l'étape 4, section « Le nombre de Pokémon ». --> Pokémon</p>
 <ul class="grid">
-  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 4 page, sections « Une carte par Pokémon » and « Le numéro sur trois chiffres ». -->
+  <!-- TODO ★ À toi de jouer : une carte par Pokémon (une boucle foreach autour du <li> ci-dessous), puis le numéro sur trois chiffres. Pourquoi, découpage et indices : page de l'étape 4, sections « Une carte par Pokémon » et « Le numéro sur trois chiffres ». -->
   <li>
     <div class="card">
       <span class="card-number">#001</span>
@@ -27,4 +27,4 @@ $pokemons = [
     </div>
   </li>
 </ul>
-<?php // TODO ★★ Include the bottom of the page (partials/footer.php). Instructions: step 4 page, section « Le pied de page ». ?>
+<?php // TODO ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « Le pied de page ». ?>
