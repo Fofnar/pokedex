@@ -123,9 +123,28 @@ function showDetailMessage(text) {
  * @param {Pokemon} pokemon
  */
 function updateTeamButton(pokemon) {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « updateTeamButton ».
-}
+  const button = document.querySelector("#team-toggle");
 
+  // La même fiche sert à tous les Pokémon. On rétablit l'état de départ.
+  button.textContent = "Ajouter à l'équipe";
+  button.disabled = false;
+  button.classList.remove("button-outline");
+  showDetailMessage("");
+
+  // Un membre doit pouvoir être retiré, même si l'équipe est pleine.
+  if (isInTeam(pokemon.id)) {
+    button.textContent = "Dans l'équipe · Retirer";
+    button.classList.add("button-outline");
+    return;
+  }
+
+  if (team.length >= TEAM_MAX) {
+    button.disabled = true;
+    showDetailMessage(
+      `Équipe complète (${TEAM_MAX}/${TEAM_MAX}) : retirez un Pokémon depuis Mon équipe.`
+    );
+  }
+}
 /**
  * ★★ renderTeam : redessine tout ce qui dépend de l'équipe. Appelle-la après chaque changement de team.
  *
