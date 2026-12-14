@@ -317,5 +317,44 @@ function createEmptySlot() {
  * @param {Pokemon[]} members
  */
 function renderSummary(members) {
-  // TODO Bonus ★★★ Indices : page de l'étape 3, section « renderSummary ».
+  const summary = document.querySelector("#team-summary");
+  const paragraph = document.createElement("p");
+  paragraph.className = "summary-empty";
+
+  if (members.length === 0) {
+    paragraph.textContent =
+      "Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.";
+    summary.replaceChildren(paragraph);
+    return;
+  }
+
+  // Une entrée par type, même si plusieurs Pokémon le partagent.
+  const typesCouverts = new Map();
+  for (const pokemon of members) {
+    for (const type of pokemon.types) {
+      typesCouverts.set(type.key, type);
+    }
+  }
+
+  const typeList = document.createElement("ul");
+  typeList.className = "summary-types";
+  for (const type of typesCouverts.values()) {
+    typeList.append(createTypePill(type));
+  }
+
+  // Calcule le total de chaque Pokémon, puis le total de l'équipe.
+  const total = members.reduce((sommeEquipe, pokemon) => {
+    const totalPokemon = pokemon.stats.reduce(
+      (sommePokemon, stat) => sommePokemon + stat.value,
+      0
+    );
+    return sommeEquipe + totalPokemon;
+  }, 0);
+
+  const moyenne = document.createElement("strong");
+  moyenne.textContent = Math.round(total / members.length);
+  paragraph.textContent = "Moyenne du total des statistiques : ";
+  paragraph.append(moyenne);
+
+  summary.replaceChildren(typeList, paragraph);
 }
