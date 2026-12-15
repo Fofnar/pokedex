@@ -82,5 +82,10 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO 5 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 5 ».
+    $remaining = array_filter(
+        getTeam(),
+        fn (int $pokemonId): bool => $pokemonId !== $id
+    );
+
+    $_SESSION['team'] = array_values($remaining);
 }
